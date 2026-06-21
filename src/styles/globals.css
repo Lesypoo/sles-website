@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ac: #39ff14;
+  --ac-rgb: 57, 255, 20;
+  --ac-50: rgba(57, 255, 20, 0.5);
+  --ac-40: rgba(57, 255, 20, 0.4);
+  --ac-30: rgba(57, 255, 20, 0.3);
+  --ac-20: rgba(57, 255, 20, 0.2);
+  --ac-10: rgba(57, 255, 20, 0.1);
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --deep: #050505;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ac);
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--ac-30); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ac-50); }
+
+/* Selection */
+::selection { background: var(--ac); color: var(--bg); }
+
+@layer utilities {
+  .text-ac { color: var(--ac); }
+  .text-ac-50 { color: var(--ac-50); }
+  .text-ac-40 { color: var(--ac-40); }
+  .text-ac-30 { color: var(--ac-30); }
+  .border-ac { border-color: var(--ac); }
+  .border-ac-30 { border-color: var(--ac-30); }
+  .border-ac-20 { border-color: var(--ac-20); }
+  .bg-ac { background: var(--ac); }
+  .bg-surface { background: var(--surface); }
+  .bg-deep { background: var(--deep); }
+}

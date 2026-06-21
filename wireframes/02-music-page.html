@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>$les — Wireframe 02: Music Page</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:monospace;background:#0a0a0a;color:#39ff14;padding:2rem;}
+  h1{font-size:1.1rem;letter-spacing:0.2em;margin-bottom:0.3rem;}
+  .meta{font-size:0.7rem;color:#39ff1450;margin-bottom:1.5rem;letter-spacing:0.1em;}
+  .page{border:0.5px solid #39ff1430;border-radius:8px;overflow:hidden;max-width:800px;}
+  .section{border-bottom:0.5px solid #39ff1420;padding:10px 14px;}
+  .section:last-child{border-bottom:none;}
+  .sec-name{font-size:0.7rem;color:#39ff14;margin-bottom:3px;}
+  .sec-desc{font-size:0.65rem;color:#39ff1460;}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;}
+  .card-box{border:0.5px dashed #39ff1430;border-radius:6px;padding:8px;font-size:0.6rem;color:#39ff1440;text-align:center;}
+  .badge{display:inline-block;font-size:0.6rem;padding:1px 6px;border:0.5px solid #39ff1430;border-radius:4px;color:#39ff1460;margin-right:4px;}
+</style>
+</head>
+<body>
+<h1>// $LES MUSIC PAGE — WIREFRAME 02</h1>
+<div class="meta">grid layout · search bar · waveform cards · sticky now-playing bar</div>
+<div class="page">
+  <div class="section"><div class="sec-name">Page header</div><div class="sec-desc">// music label · "releases" h1 · search input (⌕ icon + clear X) · track count</div></div>
+  <div class="section">
+    <div class="sec-name">Track grid — auto-fill minmax(220px, 1fr)</div>
+    <div class="grid">
+      <div class="card-box">album art (140px)<br/>pixel placeholder + ♪<br/>genre badge · playing badge<br/>——<br/>title · duration<br/>waveform bars (36px)<br/>date · ▶ play btn</div>
+      <div class="card-box">album art (140px)<br/>pixel placeholder + ♪<br/>genre badge<br/>——<br/>title · duration<br/>waveform bars (36px)<br/>date · ▶ play btn</div>
+      <div class="card-box">album art (140px)<br/>pixel placeholder + ♪<br/>genre badge<br/>——<br/>title · duration<br/>waveform bars (36px)<br/>date · ▶ play btn</div>
+    </div>
+  </div>
+  <div class="section"><div class="sec-name">Empty state</div><div class="sec-desc">♪ icon · "no tracks found for X" · clear search button</div></div>
+  <div class="section"><div class="sec-name">Sticky now-playing bar (bottom)</div><div class="sec-desc">album art thumb · track title · genre · duration · animated mini-wave bars · ⏹ stop button</div></div>
+  <div class="section">
+    <div class="sec-name">State: active track card</div>
+    <div class="sec-desc">border-color → var(--ac) · "● playing" badge top-right · waveform bars partially lit · ⏸ pause button</div>
+  </div>
+  <div class="section">
+    <div class="sec-name">Data source</div>
+    <div class="sec-desc">Mock: src/lib/tracks.ts · Real: GET /tracks from FastAPI + S3 audioUrl</div>
+  </div>
+</div>
+</body>
+</html>

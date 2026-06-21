@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>$les — Wireframe 01: Site Layout</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: monospace; background: #0a0a0a; color: #39ff14; padding: 2rem; }
+  h1 { font-size: 1.2rem; letter-spacing: 0.2em; margin-bottom: 0.4rem; }
+  .meta { font-size: 0.7rem; color: #39ff1460; margin-bottom: 2rem; letter-spacing: 0.1em; }
+  .page-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .wf-page { border: 0.5px solid #39ff1430; border-radius: 8px; overflow: hidden; }
+  .wf-page-label { font-size: 0.65rem; padding: 5px 12px; background: #111; border-bottom: 0.5px solid #39ff1430; letter-spacing: 0.15em; color: #39ff1480; }
+  .wf-section { border-bottom: 0.5px solid #39ff1420; padding: 8px 12px; }
+  .wf-section:last-child { border-bottom: none; }
+  .wf-section-name { font-size: 0.7rem; color: #39ff14; margin-bottom: 4px; }
+  .wf-section-desc { font-size: 0.65rem; color: #39ff1460; }
+  .wf-blocks { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+  .wf-block { font-size: 0.6rem; padding: 2px 7px; border: 0.5px solid #39ff1430; border-radius: 4px; color: #39ff1460; }
+  .wf-block.hi { border-color: #39ff14; color: #39ff14; }
+  .global { border: 0.5px solid #39ff1430; border-radius: 8px; overflow: hidden; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<h1>// $LES SITE LAYOUT — WIREFRAME 01</h1>
+<div class="meta">6 pages · retro arcade theme · green/black · generated during planning phase</div>
+
+<div class="global">
+  <div class="wf-page-label">GLOBAL — all pages</div>
+  <div class="wf-section">
+    <div class="wf-section-name">Navbar</div>
+    <div class="wf-section-desc">$LES logo + color palette switcher · nav links · social icons</div>
+    <div class="wf-blocks">
+      <div class="wf-block hi">home</div><div class="wf-block">music</div><div class="wf-block">store</div>
+      <div class="wf-block">early access</div><div class="wf-block">about</div><div class="wf-block">contact</div>
+    </div>
+  </div>
+  <div class="wf-section">
+    <div class="wf-section-name">Footer</div>
+    <div class="wf-section-desc">Copyright · social links · streaming badges · admin panel toggle</div>
+  </div>
+</div>
+
+<div class="page-grid">
+  <div class="wf-page">
+    <div class="wf-page-label">1 · HOME / LANDING</div>
+    <div class="wf-section"><div class="wf-section-name">Hero</div><div class="wf-section-desc">Pixel art row · $LES title · tagline · CTA buttons</div></div>
+    <div class="wf-section"><div class="wf-section-name">Featured track player</div><div class="wf-section-desc">Waveform (Wavesurfer.js) · album art · play/pause</div></div>
+    <div class="wf-section"><div class="wf-section-name">Arcade runner game</div><div class="wf-section-desc">60s Canvas runner · GBA controller UI · score/timer HUD</div></div>
+    <div class="wf-section"><div class="wf-section-name">Quick nav cards</div><div class="wf-section-desc">Music · Store · Early Access · About</div></div>
+  </div>
+  <div class="wf-page">
+    <div class="wf-page-label">2 · MUSIC / RELEASES</div>
+    <div class="wf-section"><div class="wf-section-name">Filter bar</div><div class="wf-section-desc">All · Electronic · House · EP/Album</div></div>
+    <div class="wf-section"><div class="wf-section-name">Track grid</div><div class="wf-section-desc">Album art · title · waveform preview · play button</div></div>
+  </div>
+  <div class="wf-page">
+    <div class="wf-page-label">3 · STORE</div>
+    <div class="wf-section"><div class="wf-section-name">Product grid</div><div class="wf-section-desc">Cover · title · price · buy button</div></div>
+    <div class="wf-section"><div class="wf-section-name">Checkout</div><div class="wf-section-desc">Stripe payment · download link on success</div></div>
+  </div>
+  <div class="wf-page">
+    <div class="wf-page-label">4 · EARLY ACCESS</div>
+    <div class="wf-section"><div class="wf-section-name">Auth gate</div><div class="wf-section-desc">Login required OR email signup</div></div>
+    <div class="wf-section"><div class="wf-section-name">Sneak peek player</div><div class="wf-section-desc">Locked waveform · partial playback · members only badge</div></div>
+    <div class="wf-section"><div class="wf-section-name">Teaser cards</div><div class="wf-section-desc">Upcoming title · release date countdown</div></div>
+  </div>
+  <div class="wf-page">
+    <div class="wf-page-label">5 · ABOUT</div>
+    <div class="wf-section"><div class="wf-section-name">Bio</div><div class="wf-section-desc">Profile photo · producer story · inspirations</div></div>
+    <div class="wf-section"><div class="wf-section-name">Gear / setup</div><div class="wf-section-desc">DAW · Plugins · Hardware</div></div>
+  </div>
+  <div class="wf-page">
+    <div class="wf-page-label">6 · CONTACT</div>
+    <div class="wf-section"><div class="wf-section-name">Contact form</div><div class="wf-section-desc">Name · Email · Message · Send</div></div>
+    <div class="wf-section"><div class="wf-section-name">Social links</div><div class="wf-section-desc">Instagram · SoundCloud · Spotify</div></div>
+  </div>
+</div>
+</body>
+</html>

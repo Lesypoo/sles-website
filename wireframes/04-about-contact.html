@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>$les — Wireframe 04: About + Contact</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:monospace;background:#0a0a0a;color:#39ff14;padding:2rem;}
+  h1{font-size:1.1rem;letter-spacing:0.2em;margin-bottom:0.3rem;}
+  .meta{font-size:0.7rem;color:#39ff1450;margin-bottom:1.5rem;letter-spacing:0.1em;}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .panel{border:0.5px solid #39ff1430;border-radius:8px;overflow:hidden;}
+  .panel-label{font-size:0.65rem;padding:5px 12px;background:#111;border-bottom:0.5px solid #39ff1430;letter-spacing:0.15em;color:#39ff1480;}
+  .section{border-bottom:0.5px solid #39ff1420;padding:8px 12px;}
+  .section:last-child{border-bottom:none;}
+  .sec-name{font-size:0.7rem;color:#39ff14;margin-bottom:3px;}
+  .sec-desc{font-size:0.62rem;color:#39ff1460;line-height:1.6;}
+</style>
+</head>
+<body>
+<h1>// $LES ABOUT + CONTACT — WIREFRAME 04</h1>
+<div class="meta">two-column layout · pixel avatar · gear accordion · contact form · social cards</div>
+<div class="cols">
+  <div class="panel">
+    <div class="panel-label">ABOUT — src/app/about/page.tsx</div>
+    <div class="section"><div class="sec-name">Header</div><div class="sec-desc">// about · "$les" h1</div></div>
+    <div class="section"><div class="sec-name">Left col — bio</div><div class="sec-desc">// the story label<br/>4 bio paragraphs (placeholder text)<br/>Divider<br/>// gear & setup label<br/>2x2 accordion grid: daw · plugins · hardware · influences<br/>Click to expand/collapse each category</div></div>
+    <div class="section"><div class="sec-name">Right col — producer card</div><div class="sec-desc">8x8 pixel art avatar (dynamic, theme-colored)<br/>$LES name + "electronic · house · nj"<br/>Stat rows: genre · location · status · active since<br/>▶ hear the music CTA → /music</div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-label">CONTACT — src/app/contact/page.tsx</div>
+    <div class="section"><div class="sec-name">Header</div><div class="sec-desc">// contact · "get in touch" h1</div></div>
+    <div class="section"><div class="sec-name">Left col — form</div><div class="sec-desc">// send a message label<br/>name + email (2-col grid)<br/>subject (optional)<br/>message textarea (6 rows, resizable) + char count<br/>Error message in red<br/>⊕ send message button — loading state<br/>Success state: ✓ icon + thank you + "send another" link</div></div>
+    <div class="section"><div class="sec-name">Right col — socials</div><div class="sec-desc">// find me online label<br/>3 social cards (icon + label + handle + desc):<br/>◈ instagram · ◉ soundcloud · ▶ spotify<br/>Hover: border brightens<br/>Note card: collab/booking note</div></div>
+    <div class="section"><div class="sec-name">Form wiring</div><div class="sec-desc">Dev: simulated 1.2s delay<br/>Prod: POST /api/contact → Resend / EmailJS / FastAPI route</div></div>
+  </div>
+</div>
+</body>
+</html>

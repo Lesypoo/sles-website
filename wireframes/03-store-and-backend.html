@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>$les — Wireframe 03: Store + Backend</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:monospace;background:#0a0a0a;color:#39ff14;padding:2rem;}
+  h1{font-size:1.1rem;letter-spacing:0.2em;margin-bottom:0.3rem;}
+  .meta{font-size:0.7rem;color:#39ff1450;margin-bottom:1.5rem;letter-spacing:0.1em;}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .panel{border:0.5px solid #39ff1430;border-radius:8px;overflow:hidden;}
+  .panel-label{font-size:0.65rem;padding:5px 12px;background:#111;border-bottom:0.5px solid #39ff1430;letter-spacing:0.15em;color:#39ff1480;}
+  .section{border-bottom:0.5px solid #39ff1420;padding:8px 12px;}
+  .section:last-child{border-bottom:none;}
+  .sec-name{font-size:0.7rem;color:#39ff14;margin-bottom:3px;}
+  .sec-desc{font-size:0.62rem;color:#39ff1460;line-height:1.5;}
+  .route{font-size:0.62rem;color:#39ff1460;margin:2px 0;}
+  .method{display:inline-block;width:40px;color:#39ff1480;}
+  .path{color:#39ff14b0;}
+  .badge{display:inline-block;font-size:0.55rem;padding:1px 5px;border:0.5px solid #39ff1430;border-radius:3px;color:#39ff1450;margin-left:4px;}
+</style>
+</head>
+<body>
+<h1>// $LES STORE + BACKEND — WIREFRAME 03</h1>
+<div class="meta">store page · FastAPI routes · Stripe checkout · S3 downloads · auth system</div>
+<div class="cols">
+  <div>
+    <div class="panel" style="margin-bottom:1rem;">
+      <div class="panel-label">STORE PAGE — src/app/store/page.tsx</div>
+      <div class="section"><div class="sec-name">Header</div><div class="sec-desc">// store label · "shop" h1 · filter tabs (all / digital / merch) · item count</div></div>
+      <div class="section"><div class="sec-name">Product grid — auto-fill minmax(210px)</div><div class="sec-desc">ProductCard: cover/placeholder · name · description · price<br/>Digital: ⊕ buy & download · "free to stream" note<br/>Merch: size selector (S/M/L/XL) → buy button<br/>Loading state per card · toast on action</div></div>
+      <div class="section"><div class="sec-name">Stripe notice footer</div><div class="sec-desc">Payments by Stripe · instant downloads · 5–7 day merch shipping</div></div>
+      <div class="section"><div class="sec-name">Toast</div><div class="sec-desc">Fixed bottom center · auto-dismiss 3.5s · checkout redirect message</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-label">AUTH SYSTEM</div>
+      <div class="section"><div class="sec-name">Strategies</div><div class="sec-desc">Email + password (bcrypt) · Google OAuth (ID token verify)</div></div>
+      <div class="section"><div class="sec-name">JWT</div><div class="sec-desc">7-day expiry · stored in localStorage · sent as Bearer token</div></div>
+      <div class="section"><div class="sec-name">User roles</div><div class="sec-desc">default · early_access (fan gate) · is_admin (full access)</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <div class="panel-label">FASTAPI ROUTES — backend/</div>
+      <div class="section">
+        <div class="sec-name">Auth — /auth</div>
+        <div class="route"><span class="method">POST</span><span class="path">/register</span></div>
+        <div class="route"><span class="method">POST</span><span class="path">/login</span></div>
+        <div class="route"><span class="method">POST</span><span class="path">/google</span><span class="badge">OAuth</span></div>
+        <div class="route"><span class="method">GET</span><span class="path">/me</span><span class="badge">auth</span></div>
+      </div>
+      <div class="section">
+        <div class="sec-name">Tracks — /tracks</div>
+        <div class="route"><span class="method">GET</span><span class="path">/</span><span class="badge">public</span></div>
+        <div class="route"><span class="method">GET</span><span class="path">/:id</span><span class="badge">public</span></div>
+        <div class="route"><span class="method">POST</span><span class="path">/</span><span class="badge">admin</span></div>
+        <div class="route"><span class="method">PATCH</span><span class="path">/:id</span><span class="badge">admin</span></div>
+        <div class="route"><span class="method">DELETE</span><span class="path">/:id</span><span class="badge">admin</span></div>
+      </div>
+      <div class="section">
+        <div class="sec-name">Store — /store</div>
+        <div class="route"><span class="method">GET</span><span class="path">/products</span><span class="badge">public</span></div>
+        <div class="route"><span class="method">GET</span><span class="path">/products/:id</span><span class="badge">public</span></div>
+        <div class="route"><span class="method">POST</span><span class="path">/checkout</span><span class="badge">auth</span></div>
+        <div class="route"><span class="method">POST</span><span class="path">/webhook</span><span class="badge">stripe</span></div>
+        <div class="route"><span class="method">GET</span><span class="path">/orders</span><span class="badge">auth</span></div>
+        <div class="route"><span class="method">GET</span><span class="path">/orders/:id/download</span><span class="badge">auth</span></div>
+      </div>
+      <div class="section">
+        <div class="sec-name">Early Access — /early-access</div>
+        <div class="route"><span class="method">GET</span><span class="path">/tracks</span><span class="badge">early</span></div>
+        <div class="route"><span class="method">GET</span><span class="path">/tracks/:id</span><span class="badge">early</span></div>
+      </div>
+      <div class="section">
+        <div class="sec-name">Data flow</div>
+        <div class="sec-desc">
+          Buy → POST /store/checkout → Stripe session URL → redirect<br/>
+          Paid → Stripe webhook → order.status = paid<br/>
+          Download → GET /orders/:id/download → S3 presigned URL (1hr)
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
